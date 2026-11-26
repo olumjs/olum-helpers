@@ -75,13 +75,6 @@ The documentation in [`docs/`](./docs) must match the code. If your PR changes b
 
 No docs change needed? Just say so in the PR description (e.g. internal refactor).
 
-### PR checklist
-- [ ] Branched from the **latest** version branch (not an older one)
-- [ ] PR targets the latest version branch
-- [ ] `npm run build` works
-- [ ] Docs in `docs/` updated where needed
-- [ ] One focused change, clear commit messages
-
 Questions or unsure about an idea? Ask in [Discord](https://discord.gg/2zK7tb2Cg9) before you start — we're happy to help.
 
 ## Community
