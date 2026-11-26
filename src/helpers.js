@@ -6,8 +6,8 @@
  * @license MIT
  */
 
-import { Localize, t } from "./utils/localize";
-import { origin } from "./utils/origin";
+import { Localize, t } from "./localize.js";
+import { origin } from "./origin.js";
 export default (function () {
   "use strict";
 
