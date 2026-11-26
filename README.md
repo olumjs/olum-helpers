@@ -1,271 +1,94 @@
-# olum-helpers
-
-olum helpers are methods for boosting your developemnt process
-
+<p align="center"><img width="100" src="https://github.com/olumjs.png" alt="Olum logo"></p>
 <p align="center">
  <a href="https://www.npmjs.com/package/olum-helpers" target="_blank"><img src="https://img.shields.io/npm/v/olum-helpers" alt="npm"></a>
  <img src="https://img.shields.io/npm/dm/olum-helpers" alt="npm">
  <img src="https://img.shields.io/npm/l/olum-helpers" alt="npm">
 </p>
 
-# Documentation
+# olum-helpers
+Small browser helpers for olumjs: a `$` selector, event shortcuts, a smooth height toggle, string methods, dev-only logging, translations and `origin`, a `fetch` with timeouts and progress.
 
-### CDN
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Olum Helpers</title>
-  </head>
-
-  <body>
-    <main>
-      Lorem ipsum dolor sit, amet consectetur adipisicing elit. Exercitationem reprehenderit rerum ad cumque magnam. Quisquam earum laborum quia
-      cumque ex. Excepturi eos accusantium fugit illo sit tempora dolorem odio cupiditate.
-    </main>
-    <button>toggle</button>
-
-    <li>
-      <a href="#" tolang="en">en</a>
-    </li>
-    <li>
-      <a href="#" tolang="ar">ar</a>
-    </li>
-    <script src="https://unpkg.com/olum-helpers@latest/dist/olum-helpers.min.js"></script>
-    <script>
-      // selector & debug
-      const main = $("main");
-      debug(main);
-      debug(main, "warn");
-      debug(main, "err");
-      debug(main, "error");
-
-      // origin
-      new Origin().get("https://jsonplaceholder.typicode.com/todos/1").then(debug).catch(debug);
-
-      // set template
-      const temp = setTemp("<div>{{name}}</div>", {
-        name: "jesus",
-      });
-      debug(temp);
-
-      // trans
-      let en = {
-        olum: "olumjs",
-      };
-      let ar = {
-        olum: "اولوم",
-      };
-      new Localize(
-        {
-          en,
-          ar,
-        },
-        ["ar"]
-      );
-      console.log("olum".trans());
-
-      // service - plain object
-      const service = new Service("ApiDataLoaded");
-      const api = {
-        event: service.event,
-        todos: [],
-        add(todo) {
-          this.todos.push(todo);
-          service.trigger();
-        },
-        get() {
-          return this.todos;
-        },
-      };
-
-      // listen to changes
-      window.on(api.event, () => {
-        const todos = api.get();
-        console.warn(todos);
-      });
-
-      // fire changes
-      api.add({
-        todo: "take out the trash",
-        id: 100,
-      });
-
-      // string
-      debug("simple text".cap());
-      debug("SIMPLE TEXT".lower());
-      debug("simple text".upper());
-
-      // toggle
-      const btn = $("button");
-      btn.on("click", () => main.toggle());
-    </script>
-  </body>
-</html>
+## Install
+```bash
+npm install olum-helpers
 ```
 
-### ES6 Module
+## Usage
+```js
+import helpers from "olum-helpers";
 
-```javascript
-import { $, debug, setTemp, Service, Origin, Localize } from "olum-helpers";
+const { $, debug, emit, origin, Localize, t } = helpers;
 
-// selector & debug
-const main = $("main");
-debug(main);
-debug(main, "warn");
-debug(main, "err");
-debug(main, "error");
-
-// origin
-new Origin().get("https://jsonplaceholder.typicode.com/todos/1").then(debug).catch(debug);
-
-// set template
-const temp = setTemp("<div>{{name}}</div>", {
-  name: "jesus",
-});
-debug(temp);
-
-// trans
-let en = {
-  olum: "olumjs",
-};
-let ar = {
-  olum: "اولوم",
-};
-new Localize(
-  {
-    en,
-    ar,
-  },
-  ["ar"]
-);
-console.log("olum".trans());
-
-// service - OOP
-class API extends Service {
-  constructor() {
-    super("ApiDataLoaded");
-  }
-  todos = [];
-  add(todo) {
-    this.todos.push(todo);
-    this.trigger();
-  }
-  get() {
-    return this.todos;
-  }
-}
-const api = new API();
-
-// listen to changes
-window.on(api.event, () => {
-  const todos = api.get();
-  console.warn(todos);
-});
-
-// fire changes
-api.add({
-  todo: "take out the trash",
-  id: 100,
-});
-
-// string
-debug("simple text".cap());
-debug("SIMPLE TEXT".lower());
-debug("simple text".upper());
-
-// toggle
-const btn = $("button");
-btn.on("click", () => main.toggle());
+$("button").on("click", () => $(".panel").toggle());
+console.log("hello world".cap()); // "Hello World"
 ```
 
----
+Read the full docs in [`docs/`](./docs), starting with [Get Started](./docs/get-started.md).
 
-### sharing data between reactjs components
+## Contributing
+Thanks for wanting to help make olum-helpers better! 💙 Bug fixes, new features, and docs improvements are all welcome.
 
-`api.js`
-```javascript
-import { Service } from "olum-helpers";
+### The branch rule (important)
+olum-helpers uses **one branch per version** (`v0.1.0`, `v0.2.0`, ...). Each new version branch is created from the previous one, so the **latest version branch always contains everything**.
 
-class API extends Service {
-  constructor() {
-    super("ApiDataLoaded");
-  }
+> ✅ Always base your work on the **latest** version branch (currently **`v0.2.0`**).
+> ❌ Never base it on an older one like `v0.1.0` — your PR will be missing recent changes and will conflict.
 
-  todos = [];
+Not sure which one is the latest? Check the branch list on GitHub (or run `git branch -r`) and pick the highest version number.
 
-  add(todo) {
-    this.todos.push(todo);
-    this.trigger();
-  }
+### Step by step
+1. **Fork** the repo and clone your fork:
+   ```bash
+   git clone https://github.com/<your-username>/olum-helpers.git
+   cd olum-helpers
+   ```
+2. **Check out the latest version branch** (replace `v0.2.0` with the newest one):
+   ```bash
+   git fetch origin
+   git checkout v0.2.0
+   ```
+3. **Create your own branch from it** — a copy of the latest version with your changes on top:
+   ```bash
+   git checkout -b feat/my-awesome-feature
+   # or: git checkout -b fix/describe-the-bug
+   ```
+4. **Install and build:**
+   ```bash
+   npm install
+   npm run build
+   ```
+5. **Make your change.** Source lives in `src/` (`helpers.js`, `localize.js`, `origin.js`); `npm run build` copies it to `dist/`. Keep the change focused: one feature or fix per PR.
+6. **Update the docs** (see below).
+7. **Commit** using a clear message:
+   ```
+   feat: add emit helper
+   fix: origin timeout not cleared on abort
+   ```
+8. **Push** your branch to your fork:
+   ```bash
+   git push origin feat/my-awesome-feature
+   ```
+9. **Open a Pull Request** against the **latest version branch** (e.g. `v0.2.0`) — *not* an older version. Describe what changed, why, and include a small example if it's user-facing.
 
-  get() {
-    return this.todos;
-  }
+### Docs are part of the change
+The documentation in [`docs/`](./docs) must match the code. If your PR changes behavior, adds a feature, or fixes something users could trip over, update the relevant page(s) in the same PR. A brand-new topic gets its own `docs/<topic>.md` page, listed in [`docs/README.md`](./docs/README.md), which also explains how pages are written.
 
-  remove(id) {
-    this.todos = this.todos.filter(todo => todo.id !== id);
-    this.trigger();
-  }
-}
+No docs change needed? Just say so in the PR description (e.g. internal refactor).
 
-export const api = new API();
-```
+### PR checklist
+- [ ] Branched from the **latest** version branch (not an older one)
+- [ ] PR targets the latest version branch
+- [ ] `npm run build` works
+- [ ] Docs in `docs/` updated where needed
+- [ ] One focused change, clear commit messages
 
-`AddTodo.js`
-```javascript
-import { useState } from "react";
-import { api } from "./api.js"; // import the api service
+Questions or unsure about an idea? Ask in [Discord](https://discord.gg/2zK7tb2Cg9) before you start — we're happy to help.
 
-const AddTodo = () => {
-  const [input, setInput] = useState("");
+## Community
+- [X](https://x.com/olumjs)
+- [Bluesky](https://bsky.app/profile/olumjs.bsky.social)
+- [Discord](https://discord.gg/2zK7tb2Cg9)
 
-  const handleSubmit = e => {
-    e.preventDefault();
-    const todo = { title: input, id: new Date().getTime() };
-    api.add(todo); // call add method in api service
-    setInput("");
-  };
-
-  return (
-    <div>
-      <form onSubmit={handleSubmit}>
-        <input type="text" placeholder="Enter Todo..." value={input} onChange={e => setInput(e.target.value)} />
-        <button type="submit">add</button>
-      </form>
-    </div>
-  );
-};
-
-export default AddTodo;
-```
-
-`Todos.js`
-```javascript
-import { useState } from "react";
-import { api } from "./api";
-
-const Todos = () => {
-  const [todos, setTodos] = useState([]);
-  window.on(api.event, () => setTodos([...api.get()]));
-
-  const handleDelete = id => api.remove(id);
-
-  return (
-    <div>
-      <ul>
-        {todos.map(todo => (
-          <li key={todo.id}>
-            {todo.title} 
-            <button onClick={() => handleDelete(todo.id)}>x</button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-};
-
-export default Todos;
-```
-`Now you need to include <Todos /> in the root component to be shown in the UI`
+## Contact
+- General: [hello@olumjs.top](mailto:hello@olumjs.top)
+- Security: [security@olumjs.top](mailto:security@olumjs.top) — please report vulnerabilities here privately rather than opening a public issue

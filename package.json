@@ -1,8 +1,9 @@
 {
   "name": "olum-helpers",
-  "version": "0.1.0",
-  "description": "olum helpers are methods for boosting your developemnt process",
-  "main": "dist/olum-helpers.js",
+  "version": "0.2.0",
+  "description": "Small browser helpers for olumjs: $ selector, events, toggle, string methods, debug, translations and fetch with progress",
+  "main": "dist/helpers.js",
+  "module": "dist/helpers.js",
   "directories": {
     "dist": "dist"
   },
@@ -11,14 +12,18 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/olumjs/olum-helpers"
+    "url": "git+https://github.com/olumjs/olum-helpers.git"
   },
   "keywords": [
     "npm",
     "olum",
     "olumjs",
+    "helpers",
     "vanilla",
-    "helpers"
+    "dom",
+    "selector",
+    "i18n",
+    "fetch"
   ],
   "author": "Eissa Saber",
   "license": "MIT",
@@ -27,12 +32,8 @@
   },
   "homepage": "https://github.com/olumjs/olum-helpers#readme",
   "devDependencies": {
-    "@babel/core": "^7.14.6",
-    "@babel/preset-env": "^7.14.7",
     "gulp": "^4.0.2",
-    "gulp-babel": "^8.0.0",
-    "gulp-concat": "^2.6.1",
     "gulp-header": "^2.0.9",
-    "gulp-uglify": "^3.0.2"
+    "gulp-strip-comments": "^2.6.0"
   }
 }

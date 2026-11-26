@@ -1,11 +1,3 @@
-/**
- * @name olum-helpers
- * @version 0.2.0
- * @copyright 2026
- * @author Eissa Saber
- * @license MIT
- */
-
 import { Localize, t } from "./localize.js";
 import { origin } from "./origin.js";
 export default (function () {
